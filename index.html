@@ -1,1 +1,1935 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#03040a">
 
+<title>TMIGrid | Twelve Operating Domains</title>
+
+<meta name="description" content="TMIGrid by Taylor Made Infrastructure Group. Twelve interconnected Operating Domains integrating the Individual Infrastructure Protocol, Google Infrastructure, SEA-WEB INFRA-INDEX, connected identity, transactions and the O.A.S.I.S. Network.">
+
+<style>
+:root {
+  --bg: #03040a;
+  --white: #ffffff;
+  --muted: #737986;
+  --blue: #58baff;
+  --cyan: #73e5ff;
+  --gold: #e4bd72;
+  --line: rgba(255,255,255,.13);
+  --glass: rgba(14,20,34,.70);
+  --glass-dark: rgba(5,9,18,.90);
+  --active: rgba(89,190,255,.85);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  overflow-x: hidden;
+  background: var(--bg);
+  color: var(--white);
+  font-family: Inter, "Segoe UI", Arial, sans-serif;
+}
+
+button,
+a {
+  font: inherit;
+}
+
+/* =====================================
+   OUTER DIGITAL SPACE
+===================================== */
+
+.universe {
+  min-height: 100vh;
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  background:
+    radial-gradient(ellipse at 50% 48%,
+      rgba(34,80,133,.19), transparent 35%),
+    radial-gradient(ellipse at 20% 15%,
+      rgba(38,91,151,.10), transparent 35%),
+    radial-gradient(ellipse at 85% 78%,
+      rgba(31,80,105,.11), transparent 35%),
+    linear-gradient(180deg, #020309 0%, #080d19 55%, #020309 100%);
+}
+
+.universe::before {
+  content: "";
+  position: absolute;
+  inset: -50%;
+  z-index: -2;
+  background:
+    repeating-radial-gradient(
+      circle at 50% 50%,
+      transparent 0,
+      transparent 90px,
+      rgba(105,185,255,.035) 91px,
+      transparent 93px
+    );
+  animation: universeRotate 160s linear infinite;
+}
+
+.universe::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at center,
+      transparent 28%,
+      rgba(0,0,0,.55) 100%);
+}
+
+@keyframes universeRotate {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* Star field */
+
+.stars,
+.stars::before,
+.stars::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+  pointer-events: none;
+  z-index: -1;
+}
+
+.stars {
+  opacity: .65;
+  background-image:
+    radial-gradient(1px 1px at 10% 15%, white 90%, transparent),
+    radial-gradient(1px 1px at 24% 40%, white 90%, transparent),
+    radial-gradient(2px 2px at 35% 12%, white 90%, transparent),
+    radial-gradient(1px 1px at 47% 28%, white 90%, transparent),
+    radial-gradient(1px 1px at 59% 9%, white 90%, transparent),
+    radial-gradient(2px 2px at 72% 21%, white 90%, transparent),
+    radial-gradient(1px 1px at 88% 12%, white 90%, transparent),
+    radial-gradient(1px 1px at 15% 72%, white 90%, transparent),
+    radial-gradient(2px 2px at 42% 84%, white 90%, transparent),
+    radial-gradient(1px 1px at 76% 73%, white 90%, transparent),
+    radial-gradient(1px 1px at 93% 88%, white 90%, transparent);
+  background-size: 480px 420px;
+}
+
+.stars::before {
+  opacity: .5;
+  background-image:
+    radial-gradient(1px 1px at 20% 30%, #68bfff 90%, transparent),
+    radial-gradient(2px 2px at 60% 60%, #a7dcff 90%, transparent),
+    radial-gradient(1px 1px at 80% 15%, white 90%, transparent);
+  background-size: 350px 320px;
+  animation: starsDrift 65s linear infinite;
+}
+
+@keyframes starsDrift {
+  from { transform: translateY(0); }
+  to { transform: translateY(-120px); }
+}
+
+/* =====================================
+   TOP NAVIGATION
+===================================== */
+
+.topbar {
+  width: 100%;
+  padding: 22px 5%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: relative;
+  z-index: 20;
+  border-bottom: 1px solid rgba(255,255,255,.08);
+  background: rgba(2,4,10,.48);
+  backdrop-filter: blur(16px);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.brand-mark {
+  width: 40px;
+  height: 40px;
+  border: 1px solid rgba(102,193,255,.65);
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  color: white;
+  font-weight: 900;
+  letter-spacing: -2px;
+  background: linear-gradient(145deg,
+    rgba(65,143,208,.30),
+    rgba(4,12,25,.85));
+  box-shadow: 0 0 22px rgba(60,170,255,.22);
+}
+
+.brand-name {
+  font-size: 16px;
+  font-weight: 850;
+  letter-spacing: 3px;
+}
+
+.brand-sub {
+  font-size: 9px;
+  color: #8b9cad;
+  letter-spacing: 2px;
+  margin-top: 4px;
+}
+
+.top-status {
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: #9eabbc;
+  text-transform: uppercase;
+}
+
+.status-dot {
+  width: 7px;
+  height: 7px;
+  display: inline-block;
+  border-radius: 50%;
+  margin-right: 8px;
+  background: #78d8a7;
+  box-shadow: 0 0 12px #78d8a7;
+}
+
+/* =====================================
+   INTRODUCTION
+===================================== */
+
+.intro {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  padding: 64px 20px 30px;
+}
+
+.eyebrow {
+  font-size: 10px;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  color: #84bce9;
+  margin-bottom: 20px;
+}
+
+.intro h1 {
+  font-size: clamp(44px, 8vw, 100px);
+  line-height: .95;
+  margin: 0;
+  font-weight: 950;
+  letter-spacing: -5px;
+  text-shadow: 0 0 38px rgba(72,170,255,.26);
+}
+
+.intro h1 span {
+  color: #83caff;
+}
+
+.intro p {
+  max-width: 760px;
+  margin: 22px auto 0;
+  color: #a4adbb;
+  line-height: 1.8;
+  font-size: 14px;
+}
+
+.intro .architecture-label {
+  color: #e2c17c;
+  font-size: 10px;
+  letter-spacing: 4px;
+  font-weight: 750;
+  margin-top: 24px;
+}
+
+/* =====================================
+   SPACE FIELD
+===================================== */
+
+.space {
+  width: min(1420px, 96%);
+  min-height: 1050px;
+  margin: 0 auto;
+  position: relative;
+  padding: 50px 20px 70px;
+}
+
+.orbit {
+  position: absolute;
+  left: 50%;
+  top: 49%;
+  width: min(850px, 75vw);
+  aspect-ratio: 1;
+  border: 1px solid rgba(96,175,235,.09);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.orbit.two {
+  width: min(1150px, 94vw);
+  border-color: rgba(96,175,235,.055);
+}
+
+.orbit.three {
+  width: min(1370px, 110vw);
+  border-color: rgba(96,175,235,.035);
+}
+
+.center-core {
+  position: absolute;
+  top: 49%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 260px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 1px solid rgba(97,180,245,.20);
+  background: radial-gradient(circle,
+    rgba(33,105,169,.25),
+    rgba(4,12,25,.12) 55%,
+    transparent 70%);
+  box-shadow: 0 0 110px rgba(57,139,210,.12);
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+}
+
+.core-text {
+  text-align: center;
+}
+
+.core-text strong {
+  display: block;
+  font-size: 22px;
+  letter-spacing: 5px;
+}
+
+.core-text small {
+  display: block;
+  font-size: 8px;
+  color: #9db6cc;
+  letter-spacing: 3px;
+  margin-top: 9px;
+}
+
+.core-symbol {
+  font-size: 44px;
+  color: #9ad5ff;
+  margin-bottom: 12px;
+  text-shadow: 0 0 28px rgba(91,190,255,.7);
+}
+
+/* =====================================
+   OP DOM WINDOWS
+===================================== */
+
+.dom-grid {
+  position: relative;
+  z-index: 5;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px;
+  width: 100%;
+  align-items: center;
+}
+
+.dom-window {
+  min-height: 260px;
+  position: relative;
+  padding: 24px 20px;
+  border: 1px solid rgba(255,255,255,.15);
+  border-radius: 22px;
+  background: linear-gradient(145deg,
+    rgba(22,34,51,.84),
+    rgba(5,9,18,.88));
+  box-shadow:
+    0 20px 65px rgba(0,0,0,.42),
+    inset 0 1px 0 rgba(255,255,255,.10);
+  backdrop-filter: blur(18px);
+  overflow: hidden;
+  cursor: pointer;
+  color: white;
+  text-align: left;
+  transition:
+    transform .45s ease,
+    border-color .45s ease,
+    box-shadow .45s ease,
+    opacity .45s ease;
+  animation: floatWindow 8s ease-in-out infinite;
+  animation-delay: var(--delay, 0s);
+}
+
+.dom-window::before {
+  content: "";
+  position: absolute;
+  top: -90px;
+  right: -90px;
+  width: 190px;
+  height: 190px;
+  border-radius: 50%;
+  background: var(--glow, rgba(76,166,255,.12));
+  filter: blur(45px);
+  opacity: .65;
+  pointer-events: none;
+}
+
+.dom-window::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(135deg,
+    rgba(255,255,255,.06),
+    transparent 42%);
+}
+
+.dom-window:hover,
+.dom-window:focus-visible {
+  transform: translateY(-12px) scale(1.025);
+  border-color: rgba(126,197,255,.75);
+  box-shadow:
+    0 25px 80px rgba(0,0,0,.55),
+    0 0 35px rgba(68,165,255,.16);
+  outline: none;
+}
+
+@keyframes floatWindow {
+  0%,100% { translate: 0 0; }
+  50% { translate: 0 -9px; }
+}
+
+.dom-number {
+  font-size: 10px;
+  color: #9eafc2;
+  letter-spacing: 4px;
+  margin-bottom: 25px;
+  font-weight: 800;
+}
+
+.dom-name {
+  position: relative;
+  z-index: 2;
+  color: #fff;
+  font-size: clamp(18px, 2vw, 25px);
+  font-weight: 900;
+  letter-spacing: 1px;
+  margin: 0 0 12px;
+}
+
+.dom-subtitle {
+  font-size: 10px;
+  color: #9eafbd;
+  letter-spacing: 1.6px;
+  line-height: 1.55;
+  text-transform: uppercase;
+  margin-bottom: 18px;
+}
+
+.dom-description {
+  color: #c4ccd6;
+  font-size: 12px;
+  line-height: 1.75;
+}
+
+.dom-footer {
+  margin-top: 20px;
+  font-size: 9px;
+  letter-spacing: 2px;
+  color: #9bb4c8;
+  text-transform: uppercase;
+}
+
+.dom-window.active {
+  border-color: rgba(101,190,255,.82);
+  box-shadow:
+    0 20px 65px rgba(0,0,0,.40),
+    0 0 45px rgba(58,156,229,.17),
+    inset 0 0 30px rgba(58,156,229,.08);
+  background: linear-gradient(145deg,
+    rgba(24,51,76,.92),
+    rgba(5,12,25,.94));
+}
+
+.dom-window.active .dom-number {
+  color: #8dd1ff;
+}
+
+.dom-window.active .dom-footer {
+  color: #8ad7ff;
+}
+
+.activation {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 9px;
+  letter-spacing: 1px;
+  padding: 6px 9px;
+  border: 1px solid rgba(255,255,255,.12);
+  border-radius: 30px;
+  margin-top: 8px;
+  color: #8c949f;
+  background: rgba(0,0,0,.18);
+}
+
+.activation::before {
+  content: "";
+  width: 5px;
+  height: 5px;
+  background: #818891;
+  border-radius: 50%;
+}
+
+.active .activation {
+  color: #a2ddff;
+  border-color: rgba(105,195,255,.45);
+}
+
+.active .activation::before {
+  background: #65d7a8;
+  box-shadow: 0 0 9px #65d7a8;
+}
+
+/* Dormant domain treatment */
+
+.dormant {
+  opacity: .58;
+  filter: saturate(.35);
+}
+
+.dormant:hover,
+.dormant:focus-visible {
+  opacity: .9;
+  filter: saturate(.85);
+}
+
+.dormant .dom-description {
+  color: #858d98;
+}
+
+.dormant .dom-subtitle {
+  color: #7c8592;
+}
+
+.dormant .dom-number {
+  color: #b4bdc9;
+}
+
+/* =====================================
+   SIX FOUNDATIONAL DOMS
+===================================== */
+
+.section-divider {
+  width: 100%;
+  position: relative;
+  z-index: 5;
+  margin: 40px 0 32px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+}
+
+.section-divider span {
+  width: 100%;
+  max-width: 180px;
+  height: 1px;
+  background: linear-gradient(90deg,
+    transparent,
+    rgba(121,184,229,.45));
+}
+
+.section-divider span:last-child {
+  transform: rotate(180deg);
+}
+
+.section-divider strong {
+  font-size: 10px;
+  letter-spacing: 4px;
+  white-space: nowrap;
+  color: #8fc9f5;
+}
+
+.foundation-grid {
+  margin-bottom: 80px;
+}
+
+.foundation-grid .dom-window:nth-child(1) {
+  grid-column: 1 / 3;
+  grid-row: 1 / 2;
+}
+
+.foundation-grid .dom-window:nth-child(2) {
+  grid-column: 3 / 5;
+  grid-row: 1 / 2;
+}
+
+.foundation-grid .dom-window:nth-child(3) {
+  grid-column: 1 / 3;
+  grid-row: 2 / 3;
+}
+
+.foundation-grid .dom-window:nth-child(4) {
+  grid-column: 3 / 5;
+  grid-row: 2 / 3;
+}
+
+.foundation-grid .dom-window:nth-child(5) {
+  grid-column: 1 / 3;
+  grid-row: 3 / 4;
+}
+
+.foundation-grid .dom-window:nth-child(6) {
+  grid-column: 3 / 5;
+  grid-row: 3 / 4;
+}
+
+/* =====================================
+   OASIS DOMAIN ENVIRONMENT
+===================================== */
+
+.oasis-environment {
+  position: relative;
+  padding: 60px 20px 90px;
+  margin-top: 45px;
+  border-top: 1px solid rgba(218,177,100,.17);
+  background:
+    radial-gradient(ellipse at center,
+      rgba(120,86,37,.13),
+      transparent 60%);
+}
+
+.oasis-heading {
+  text-align: center;
+  margin-bottom: 50px;
+}
+
+.oasis-heading .eyebrow {
+  color: #dfbc76;
+}
+
+.oasis-heading h2 {
+  margin: 0;
+  font-size: clamp(38px, 6vw, 72px);
+  font-weight: 950;
+  letter-spacing: -3px;
+}
+
+.oasis-heading h2 span {
+  color: #d9b86f;
+}
+
+.oasis-heading p {
+  max-width: 700px;
+  margin: 18px auto;
+  line-height: 1.8;
+  color: #a7a39b;
+  font-size: 13px;
+}
+
+.oasis-core {
+  width: 210px;
+  height: 210px;
+  margin: 0 auto 50px;
+  border-radius: 50%;
+  position: relative;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(circle,
+    rgba(194,149,66,.20),
+    rgba(9,14,24,.10) 60%,
+    transparent);
+  border: 1px solid rgba(224,185,108,.30);
+  box-shadow: 0 0 75px rgba(194,149,66,.10);
+}
+
+.oasis-core strong {
+  font-size: 24px;
+  letter-spacing: 5px;
+  color: #f4d48d;
+}
+
+.oasis-core small {
+  color: #a8a18f;
+  font-size: 8px;
+  letter-spacing: 2px;
+  margin-top: 8px;
+  display: block;
+  text-align: center;
+}
+
+.oasis-core .emblem {
+  font-size: 42px;
+  display: block;
+  text-align: center;
+  margin-bottom: 8px;
+}
+
+/* OASIS six floating windows */
+
+.oasis-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 25px;
+  max-width: 1120px;
+  margin: 0 auto;
+}
+
+.oasis-grid .dom-window {
+  min-height: 270px;
+  --glow: rgba(220,172,89,.13);
+}
+
+.oasis-grid .dom-window.active {
+  border-color: rgba(218,174,98,.78);
+}
+
+.oasis-grid .dom-number {
+  color: #e0be80;
+}
+
+.oasis-grid .dom-footer {
+  color: #c9a76c;
+}
+
+/* =====================================
+   INTEGRATION FLOW
+===================================== */
+
+.flow-section {
+  position: relative;
+  z-index: 3;
+  padding: 90px 6%;
+  background: linear-gradient(180deg,
+    rgba(3,5,12,0),
+    rgba(6,12,24,.92));
+}
+
+.flow-heading {
+  text-align: center;
+  margin-bottom: 42px;
+}
+
+.flow-heading h2 {
+  font-size: clamp(28px, 5vw, 46px);
+  margin: 0;
+  letter-spacing: -1px;
+}
+
+.flow-heading p {
+  color: #929cac;
+  font-size: 12px;
+  letter-spacing: 1px;
+  line-height: 1.8;
+}
+
+.flow-line {
+  max-width: 1050px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 10px;
+}
+
+.flow-node {
+  text-align: center;
+  padding: 20px 8px;
+  border-top: 1px solid rgba(104,181,236,.35);
+  border-bottom: 1px solid rgba(104,181,236,.12);
+  background: rgba(14,25,41,.38);
+}
+
+.flow-node strong {
+  display: block;
+  font-size: 13px;
+  letter-spacing: 1px;
+  color: #fff;
+}
+
+.flow-node span {
+  display: block;
+  font-size: 9px;
+  color: #91a2b6;
+  margin-top: 9px;
+  line-height: 1.5;
+}
+
+/* =====================================
+   FOUR IIP STANDARDS
+===================================== */
+
+.standards {
+  max-width: 1050px;
+  margin: 0 auto;
+  padding: 70px 5%;
+}
+
+.standards h2 {
+  font-size: 29px;
+  text-align: center;
+  margin-bottom: 12px;
+}
+
+.standards-intro {
+  text-align: center;
+  color: #9ca7b5;
+  font-size: 12px;
+  line-height: 1.8;
+  margin-bottom: 35px;
+}
+
+.standard-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 15px;
+}
+
+.standard {
+  padding: 22px;
+  border: 1px solid rgba(255,255,255,.12);
+  border-radius: 13px;
+  background: rgba(15,22,35,.63);
+}
+
+.standard strong {
+  font-size: 12px;
+  color: #8acbff;
+  letter-spacing: 2px;
+}
+
+.standard h3 {
+  margin: 12px 0 8px;
+  font-size: 15px;
+}
+
+.standard p {
+  margin: 0;
+  color: #a4adba;
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+/* =====================================
+   CLOSING
+===================================== */
+
+.closing {
+  text-align: center;
+  padding: 85px 20px 70px;
+  background:
+    radial-gradient(ellipse at center,
+      rgba(42,108,161,.14),
+      transparent 65%);
+}
+
+.closing h2 {
+  font-size: clamp(30px, 6vw, 64px);
+  margin: 0;
+  font-weight: 950;
+  letter-spacing: -2px;
+}
+
+.closing h2 span {
+  color: #75bfff;
+}
+
+.closing p {
+  color: #9daabd;
+  font-size: 12px;
+  line-height: 1.9;
+  max-width: 650px;
+  margin: 22px auto;
+}
+
+.closing-mark {
+  display: inline-block;
+  margin-top: 30px;
+  padding: 15px 27px;
+  border: 1px solid rgba(108,191,255,.4);
+  border-radius: 40px;
+  font-size: 10px;
+  letter-spacing: 3px;
+  color: #a8d9ff;
+  background: rgba(40,100,154,.10);
+}
+
+/* =====================================
+   FOOTER
+===================================== */
+
+footer {
+  text-align: center;
+  padding: 30px 20px;
+  border-top: 1px solid rgba(255,255,255,.08);
+  background: rgba(0,0,0,.55);
+  color: #6c7887;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  line-height: 2;
+}
+
+/* =====================================
+   DOMAIN DETAIL DIALOG
+===================================== */
+
+dialog {
+  width: min(620px, 90%);
+  padding: 0;
+  border: 1px solid rgba(111,193,255,.55);
+  border-radius: 20px;
+  color: white;
+  background: #07101e;
+  box-shadow: 0 30px 120px rgba(0,0,0,.85);
+}
+
+dialog::backdrop {
+  background: rgba(0,0,0,.83);
+  backdrop-filter: blur(10px);
+}
+
+.dialog-inner {
+  padding: 35px;
+  position: relative;
+}
+
+.dialog-close {
+  position: absolute;
+  top: 15px;
+  right: 17px;
+  background: transparent;
+  color: #b6c4d5;
+  border: 1px solid rgba(255,255,255,.16);
+  border-radius: 30px;
+  width: 32px;
+  height: 32px;
+  cursor: pointer;
+}
+
+.dialog-number {
+  color: #89cafa;
+  font-size: 10px;
+  letter-spacing: 4px;
+}
+
+.dialog-inner h2 {
+  margin: 15px 0 8px;
+  font-size: 30px;
+  color: white;
+}
+
+.dialog-inner h3 {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: #a6b4c5;
+  font-weight: 500;
+}
+
+.dialog-inner p {
+  color: #bec9d7;
+  font-size: 13px;
+  line-height: 1.85;
+}
+
+.dialog-status {
+  color: #8c9aa9;
+  font-size: 10px;
+  letter-spacing: 2px;
+  margin-top: 25px;
+}
+
+/* =====================================
+   MOBILE / RESPONSIVE
+===================================== */
+
+@media (max-width: 950px) {
+  .dom-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+  }
+
+  .foundation-grid .dom-window:nth-child(n) {
+    grid-column: auto;
+    grid-row: auto;
+  }
+
+  .oasis-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .flow-line {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .space {
+    min-height: auto;
+  }
+
+  .center-core,
+  .orbit {
+    opacity: .28;
+  }
+}
+
+@media (max-width: 600px) {
+  .topbar {
+    padding: 17px 5%;
+  }
+
+  .top-status {
+    font-size: 8px;
+    letter-spacing: 1px;
+  }
+
+  .intro {
+    padding-top: 48px;
+  }
+
+  .intro h1 {
+    letter-spacing: -2px;
+  }
+
+  .intro p {
+    font-size: 12px;
+  }
+
+  .space {
+    padding: 25px 12px 60px;
+  }
+
+  .dom-grid,
+  .oasis-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .dom-window {
+    min-height: 210px;
+    padding: 22px;
+  }
+
+  .center-core,
+  .orbit {
+    display: none;
+  }
+
+  .standard-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .flow-line {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .flow-section {
+    padding: 55px 5%;
+  }
+
+  .oasis-environment {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+
+  .dialog-inner {
+    padding: 28px 23px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="universe">
+
+<div class="stars"></div>
+
+<!-- =================================
+     TOP BRAND
+================================== -->
+
+<header class="topbar">
+
+  <div class="brand">
+    <div class="brand-mark">TM</div>
+    <div>
+      <div class="brand-name">TMIGrid</div>
+      <div class="brand-sub">TAYLOR MADE INFRASTRUCTURE GROUP</div>
+    </div>
+  </div>
+
+  <div class="top-status">
+    <span class="status-dot"></span>
+    DIGITAL INFRASTRUCTURE ENVIRONMENT
+  </div>
+
+</header>
+
+
+<!-- =================================
+     INTRODUCTION
+================================== -->
+
+<section class="intro">
+
+  <div class="eyebrow">
+    THE ARCHITECTURE OF CONNECTED INFRASTRUCTURE
+  </div>
+
+  <h1>
+    TMI<span>GRID</span>
+  </h1>
+
+  <p>
+    A twelve-domain infrastructure architecture connecting
+    the individual, digital environments, internet intelligence,
+    public gateways, financial transactions, identity networks,
+    and the complete O.A.S.I.S. ecosystem.
+  </p>
+
+  <div class="architecture-label">
+    12 OPERATING DOMAINS · ONE INTEGRATED INFRASTRUCTURE
+  </div>
+
+</section>
+
+
+<!-- =================================
+     MAIN SPACE
+================================== -->
+
+<main class="space">
+
+  <div class="orbit"></div>
+  <div class="orbit two"></div>
+  <div class="orbit three"></div>
+
+  <div class="center-core">
+    <div class="core-text">
+      <div class="core-symbol">◈</div>
+      <strong>TMIGrid</strong>
+      <small>INTEGRATED INFRASTRUCTURE</small>
+    </div>
+  </div>
+
+
+  <!-- SIX FOUNDATIONAL DOMAINS -->
+
+  <div class="section-divider">
+    <span></span>
+    <strong>FOUNDATIONAL INFRASTRUCTURE · 01–06</strong>
+    <span></span>
+  </div>
+
+
+  <section class="dom-grid foundation-grid"
+    aria-label="Six foundational operating domains">
+
+
+    <!-- OP DOM 01 -->
+
+    <button
+      class="dom-window active"
+      style="--delay:0s"
+      data-id="01"
+      data-name="IIP"
+      data-subtitle="INDIVIDUAL INFRASTRUCTURE PROTOCOL"
+      data-status="ACTIVE ENTRY DOMAIN"
+      data-description="The Individual Infrastructure Protocol is the principal operating framework. It organizes an individual's legal identity, legal status, capacities, identifiers, documentary evidence, rights, responsibilities, property, intellectual property, contractual relationships, capabilities and economic activities. It provides the foundation from which the other Operating Domains can be accessed and coordinated."
+      aria-label="Open OP DOM 01 Individual Infrastructure Protocol">
+
+      <div class="dom-number">OP DOM 01 / FOUNDATION</div>
+
+      <h2 class="dom-name">IIP</h2>
+
+      <div class="dom-subtitle">
+        INDIVIDUAL INFRASTRUCTURE PROTOCOL
+      </div>
+
+      <div class="dom-description">
+        The individual is the principal. Identity,
+        capacity, evidence, rights, assets,
+        agreements and economic operations.
+      </div>
+
+      <div class="activation">FOUNDATIONAL ENTRY</div>
+
+      <div class="dom-footer">
+        INDIVIDUAL OPERATING DOMAIN
+      </div>
+
+    </button>
+
+
+    <!-- OP DOM 02 -->
+
+    <button
+      class="dom-window dormant"
+      style="--delay:1s"
+      data-id="02"
+      data-name="GI"
+      data-subtitle="GOOGLE INFRASTRUCTURE"
+      data-status="NOT YET ACTIVATED"
+      data-description="Google Infrastructure is the digital operating environment for the individual and participating organizations. Its tools include Google Account, Gmail, Drive, Docs, Sheets, Forms, Calendar, Gemini, NotebookLM, Maps, My Maps, Earth, Business Profile, Sites, Apps Script, AppSheet and Google Cloud, subject to applicable service availability, plans, and terms."
+      aria-label="Open OP DOM 02 Google Infrastructure">
+
+      <div class="dom-number">OP DOM 02 / DIGITAL FOUNDATION</div>
+
+      <h2 class="dom-name">GI</h2>
+
+      <div class="dom-subtitle">
+        GOOGLE INFRASTRUCTURE
+      </div>
+
+      <div class="dom-description">
+        Accounts, Gmail, Drive, documents,
+        data, AI intelligence, research,
+        maps and automation.
+      </div>
+
+      <div class="activation">NOT YET ACTIVATED</div>
+
+      <div class="dom-footer">
+        DIGITAL OPERATING DOMAIN
+      </div>
+
+    </button>
+
+
+    <!-- OP DOM 03 -->
+
+    <button
+      class="dom-window dormant"
+      style="--delay:2s"
+      data-id="03"
+      data-name="SWII"
+      data-subtitle="SEA-WEB INFRA-INDEX"
+      data-status="NOT YET ACTIVATED"
+      data-description="SEA-WEB INFRA-INDEX is the domain-extension intelligence and exchange environment. It observes the broader internet, researches publicly available domain-extension information, classifies extension categories, records data, monitors changes and develops an independent index and analytical exchange focused on the domain-extension ecosystem beyond conventional business and industry directories."
+      aria-label="Open OP DOM 03 SEA-WEB INFRA-INDEX">
+
+      <div class="dom-number">OP DOM 03 / DIGITAL FRONTIER</div>
+
+      <h2 class="dom-name">SWII</h2>
+
+      <div class="dom-subtitle">
+        SEA-WEB INFRA-INDEX
+      </div>
+
+      <div class="dom-description">
+        Internet discovery, domain extensions,
+        classification, intelligence,
+        index reporting and exchange.
+      </div>
+
+      <div class="activation">NOT YET ACTIVATED</div>
+
+      <div class="dom-footer">
+        DOMAIN INTELLIGENCE
+      </div>
+
+    </button>
+
+
+    <!-- OP DOM 04 -->
+
+    <button
+      class="dom-window dormant"
+      style="--delay:3s"
+      data-id="04"
+      data-name="LINKTREE"
+      data-subtitle="PUBLIC GATEWAY INFRASTRUCTURE"
+      data-status="NOT YET ACTIVATED"
+      data-description="Linktree Infrastructure provides the public access and navigation domain. It connects approved individual, organization, team, league, campaign, service and platform destinations through structured digital gateways, profiles, link directories and public-facing entry points."
+      aria-label="Open OP DOM 04 Linktree">
+
+      <div class="dom-number">OP DOM 04 / PUBLIC ACCESS</div>
+
+      <h2 class="dom-name">LINKTREE</h2>
+
+      <div class="dom-subtitle">
+        PUBLIC GATEWAY INFRASTRUCTURE
+      </div>
+
+      <div class="dom-description">
+        Profiles, public gateways, destinations,
+        navigation, team access and
+        network discovery.
+      </div>
+
+      <div class="activation">NOT YET ACTIVATED</div>
+
+      <div class="dom-footer">
+        PUBLIC ACCESS DOMAIN
+      </div>
+
+    </button>
+
+
+    <!-- OP DOM 05 -->
+
+    <button
+      class="dom-window dormant"
+      style="--delay:4s"
+      data-id="05"
+      data-name="STRIPE"
+      data-subtitle="FINANCIAL TRANSACTION INFRASTRUCTURE"
+      data-status="NOT YET ACTIVATED"
+      data-description="Stripe Financial Infrastructure provides payment and transaction capabilities through eligible Stripe products and services. Its operating scope includes payment acceptance, checkout, subscriptions, invoicing, payment links, connected-account workflows, refunds, customer payment records and recurring commercial transactions."
+      aria-label="Open OP DOM 05 Stripe">
+
+      <div class="dom-number">OP DOM 05 / COMMERCE</div>
+
+      <h2 class="dom-name">STRIPE</h2>
+
+      <div class="dom-subtitle">
+        FINANCIAL TRANSACTION INFRASTRUCTURE
+      </div>
+
+      <div class="dom-description">
+        Payments, subscriptions, checkout,
+        billing, transactions and
+        commercial workflows.
+      </div>
+
+      <div class="activation">NOT YET ACTIVATED</div>
+
+      <div class="dom-footer">
+        TRANSACTION DOMAIN
+      </div>
+
+    </button>
+
+
+    <!-- OP DOM 06 -->
+
+    <button
+      class="dom-window dormant"
+      style="--delay:5s"
+      data-id="06"
+      data-name="DOT.BAND / dot.Profile"
+      data-subtitle="CONNECTED IDENTITY AND ACCESS INFRASTRUCTURE"
+      data-status="NOT YET ACTIVATED"
+      data-description="DOT.BAND and dot.Profile form the proposed connected identity and access domain. The infrastructure connects authorized digital profiles, participating people, wearable or connected identifiers, QR and NFC experiences, organizational roles, team affiliations and designated access points across participating networks."
+      aria-label="Open OP DOM 06 DOT.BAND">
+
+      <div class="dom-number">OP DOM 06 / CONNECTED ACCESS</div>
+
+      <h2 class="dom-name">DOT.BAND</h2>
+
+      <div class="dom-subtitle">
+        dot.Profile · CONNECTED IDENTITY
+      </div>
+
+      <div class="dom-description">
+        Digital profiles, connected identifiers,
+        QR/NFC experiences, participation
+        and authorized network access.
+      </div>
+
+      <div class="activation">NOT YET ACTIVATED</div>
+
+      <div class="dom-footer">
+        IDENTITY NETWORK DOMAIN
+      </div>
+
+    </button>
+
+  </section>
+
+
+  <!-- =================================
+       OASIS ECOSYSTEM
+  ================================== -->
+
+  <section class="oasis-environment">
+
+    <div class="oasis-heading">
+
+      <div class="eyebrow">
+        THE SECOND INFRASTRUCTURE ENVIRONMENT
+      </div>
+
+      <h2>
+        O.A.S.I.<span>S.</span>
+      </h2>
+
+      <p>
+        The complete participation and delivery ecosystem
+        operating through six interconnected domains.
+        O.A.S.I.S. connects people, teams, leagues,
+        events, commerce, media and network intelligence.
+      </p>
+
+    </div>
+
+
+    <div class="oasis-core">
+      <div>
+        <span class="emblem">◉</span>
+        <strong>O.A.S.I.S.</strong>
+        <small>NETWORK ECOSYSTEM</small>
+      </div>
+    </div>
+
+
+    <div class="section-divider">
+      <span></span>
+      <strong>O.A.S.I.S. NETWORK · 07–12</strong>
+      <span></span>
+    </div>
+
+
+    <div class="oasis-grid">
+
+
+      <!-- OP DOM 07 -->
+
+      <button
+        class="dom-window dormant"
+        data-id="07"
+        data-name="IDENTITY & MEMBERSHIP"
+        data-subtitle="O.A.S.I.S. PARTICIPATION DOMAIN"
+        data-status="NOT YET ACTIVATED"
+        data-description="O.A.S.I.S. Identity and Membership organizes participating athletes, coaches, team personnel, leadership, vendors, partners and other authorized participants. It connects registration, eligibility records, role assignments, participant profiles, membership relationships and authorized network access through the foundational IIP and DOT.BAND infrastructure."
+        aria-label="Open OP DOM 07 Identity and Membership">
+
+        <div class="dom-number">OP DOM 07 / O.A.S.I.S.</div>
+
+        <h2 class="dom-name">IDENTITY</h2>
+
+        <div class="dom-subtitle">
+          MEMBERSHIP & PARTICIPATION
+        </div>
+
+        <div class="dom-description">
+          Athletes, coaches, staff, teams,
+          leadership, memberships and
+          participant records.
+        </div>
+
+        <div class="activation">NOT YET ACTIVATED</div>
+
+        <div class="dom-footer">
+          PARTICIPATION DOMAIN
+        </div>
+
+      </button>
+
+
+      <!-- OP DOM 08 -->
+
+      <button
+        class="dom-window dormant"
+        data-id="08"
+        data-name="LEAGUE & COMPETITION"
+        data-subtitle="O.A.S.I.S. COMPETITION DOMAIN"
+        data-status="NOT YET ACTIVATED"
+        data-description="O.A.S.I.S. League and Competition organizes leagues, divisions, team structures, participation requirements, rules, schedules, standings, competition administration, results and season operations. It coordinates authorized league leadership and participating teams through standardized operating records."
+        aria-label="Open OP DOM 08 League and Competition">
+
+        <div class="dom-number">OP DOM 08 / O.A.S.I.S.</div>
+
+        <h2 class="dom-name">COMPETITION</h2>
+
+        <div class="dom-subtitle">
+          LEAGUES · DIVISIONS · SEASONS
+        </div>
+
+        <div class="dom-description">
+          League structure, teams, rules,
+          schedules, standings, results
+          and competition.
+        </div>
+
+        <div class="activation">NOT YET ACTIVATED</div>
+
+        <div class="dom-footer">
+          COMPETITION DOMAIN
+        </div>
+
+      </button>
+
+
+      <!-- OP DOM 09 -->
+
+      <button
+        class="dom-window dormant"
+        data-id="09"
+        data-name="EVENTS & VENUES"
+        data-subtitle="O.A.S.I.S. PHYSICAL OPERATIONS DOMAIN"
+        data-status="NOT YET ACTIVATED"
+        data-description="O.A.S.I.S. Events and Venues coordinates facilities, sporting events, event planning, logistics, venue information, event operations, ticketing workflows, attendance records, equipment coordination and approved physical infrastructure access. It connects digital operations to real-world participation environments."
+        aria-label="Open OP DOM 09 Events and Venues">
+
+        <div class="dom-number">OP DOM 09 / O.A.S.I.S.</div>
+
+        <h2 class="dom-name">EVENTS</h2>
+
+        <div class="dom-subtitle">
+          VENUES · LOGISTICS · FACILITIES
+        </div>
+
+        <div class="dom-description">
+          Physical locations, events,
+          logistics, facilities, ticketing
+          and attendance.
+        </div>
+
+        <div class="activation">NOT YET ACTIVATED</div>
+
+        <div class="dom-footer">
+          EVENT OPERATIONS DOMAIN
+        </div>
+
+      </button>
+
+
+      <!-- OP DOM 10 -->
+
+      <button
+        class="dom-window dormant"
+        data-id="10"
+        data-name="COMMERCE & NIL"
+        data-subtitle="O.A.S.I.S. ECONOMIC DOMAIN"
+        data-status="NOT YET ACTIVATED"
+        data-description="O.A.S.I.S. Commerce and NIL organizes sponsorships, authorized name-image-likeness arrangements, merchandise, licensing, ticket revenue, commercial relationships, partner agreements and revenue reporting. It uses Stripe and the appropriate financial and contractual systems to support authorized transactions and documented economic participation."
+        aria-label="Open OP DOM 10 Commerce and NIL">
+
+        <div class="dom-number">OP DOM 10 / O.A.S.I.S.</div>
+
+        <h2 class="dom-name">COMMERCE</h2>
+
+        <div class="dom-subtitle">
+          NIL · SPONSORSHIP · MERCHANDISE
+        </div>
+
+        <div class="dom-description">
+          Revenue relationships, licensing,
+          sponsorship, NIL, merchandise
+          and commercial operations.
+        </div>
+
+        <div class="activation">NOT YET ACTIVATED</div>
+
+        <div class="dom-footer">
+          COMMERCE DOMAIN
+        </div>
+
+      </button>
+
+
+      <!-- OP DOM 11 -->
+
+      <button
+        class="dom-window dormant"
+        data-id="11"
+        data-name="MEDIA & DISTRIBUTION"
+        data-subtitle="O.A.S.I.S. MEDIA DOMAIN"
+        data-status="NOT YET ACTIVATED"
+        data-description="O.A.S.I.S. Media and Distribution organizes broadcasting, streaming, video production, photography, music, publishing, team media, educational content, promotional materials, audience development, distribution rights and approved content partnerships."
+        aria-label="Open OP DOM 11 Media and Distribution">
+
+        <div class="dom-number">OP DOM 11 / O.A.S.I.S.</div>
+
+        <h2 class="dom-name">MEDIA</h2>
+
+        <div class="dom-subtitle">
+          BROADCAST · STREAMING · CONTENT
+        </div>
+
+        <div class="dom-description">
+          Media production, distribution,
+          live coverage, streaming, music
+          and audience development.
+        </div>
+
+        <div class="activation">NOT YET ACTIVATED</div>
+
+        <div class="dom-footer">
+          MEDIA DOMAIN
+        </div>
+
+      </button>
+
+
+      <!-- OP DOM 12 -->
+
+      <button
+        class="dom-window dormant"
+        data-id="12"
+        data-name="INTELLIGENCE & GOVERNANCE"
+        data-subtitle="O.A.S.I.S. NETWORK INTELLIGENCE DOMAIN"
+        data-status="NOT YET ACTIVATED"
+        data-description="O.A.S.I.S. Intelligence and Governance coordinates network-wide performance intelligence, reporting, operational oversight, compliance registers, decision support, authorized AI agents, risk monitoring, audit trails and continuity. It provides the coordination layer across the six O.A.S.I.S. operating domains while preserving human accountability for consequential decisions."
+        aria-label="Open OP DOM 12 Intelligence and Governance">
+
+        <div class="dom-number">OP DOM 12 / O.A.S.I.S.</div>
+
+        <h2 class="dom-name">INTELLIGENCE</h2>
+
+        <div class="dom-subtitle">
+          GOVERNANCE · ANALYTICS · AI OPERATIONS
+        </div>
+
+        <div class="dom-description">
+          Network-wide intelligence,
+          reporting, compliance, governance,
+          analytics and automation.
+        </div>
+
+        <div class="activation">NOT YET ACTIVATED</div>
+
+        <div class="dom-footer">
+          NETWORK INTELLIGENCE DOMAIN
+        </div>
+
+      </button>
+
+
+    </div>
+
+  </section>
+
+</main>
+
+
+<!-- =================================
+     INTEGRATION FLOW
+================================== -->
+
+<section class="flow-section">
+
+  <div class="flow-heading">
+
+    <div class="eyebrow">THE COMPLETE INFRASTRUCTURE SEQUENCE</div>
+
+    <h2>TWELVE DOMAINS. ONE ECOSYSTEM.</h2>
+
+    <p>
+      Each Operating Domain has its own function.
+      Together they form a connected infrastructure system.
+    </p>
+
+  </div>
+
+  <div class="flow-line">
+
+    <div class="flow-node">
+      <strong>IIP</strong>
+      <span>Individual infrastructure</span>
+    </div>
+
+    <div class="flow-node">
+      <strong>GI</strong>
+      <span>Digital operations</span>
+    </div>
+
+    <div class="flow-node">
+      <strong>SWII</strong>
+      <span>Internet intelligence</span>
+    </div>
+
+    <div class="flow-node">
+      <strong>LINKTREE</strong>
+      <span>Public gateways</span>
+    </div>
+
+    <div class="flow-node">
+      <strong>STRIPE</strong>
+      <span>Transactions</span>
+    </div>
+
+    <div class="flow-node">
+      <strong>DOT.BAND</strong>
+      <span>Connected identity</span>
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- =================================
+     IIP STANDARDS
+================================== -->
+
+<section class="standards">
+
+  <div class="eyebrow" style="text-align:center;">
+    IIP GOVERNANCE FRAMEWORK
+  </div>
+
+  <h2>THE FOUR FOUNDATIONAL STANDARDS</h2>
+
+  <p class="standards-intro">
+    The IIP standards define the individual infrastructure
+    framework and its integration with Google Infrastructure.
+  </p>
+
+  <div class="standard-grid">
+
+    <article class="standard">
+      <strong>IIP STANDARD 1.1</strong>
+      <h3>Individual Infrastructure Protocol SOP</h3>
+      <p>
+        Establishes the individual, legal identity,
+        status, legal capacities, identifiers,
+        documentary evidence, rights and responsibilities.
+      </p>
+    </article>
+
+    <article class="standard">
+      <strong>IIP STANDARD 2.1</strong>
+      <h3>Integration of IIP Standards</h3>
+      <p>
+        Connects the individual's legal forms,
+        capacities, identifiers, documents,
+        governance and operating divisions.
+      </p>
+    </article>
+
+    <article class="standard">
+      <strong>IIP STANDARD 3.1</strong>
+      <h3>Google Infrastructure SOP</h3>
+      <p>
+        Establishes the Google Account, Gmail,
+        Drive, Docs, Sheets, Forms, Gemini,
+        mapping, productivity and automation processes.
+      </p>
+    </article>
+
+    <article class="standard">
+      <strong>IIP STANDARD 4.1</strong>
+      <h3>Google Infrastructure Integration</h3>
+      <p>
+        Connects IIP Standard 2.1 with
+        IIP Standard 3.1 to create the individual's
+        integrated digital operating environment.
+      </p>
+    </article>
+
+  </div>
+
+</section>
+
+
+<!-- =================================
+     CLOSING STATEMENT
+================================== -->
+
+<section class="closing">
+
+  <div class="eyebrow">
+    TAYLOR MADE INFRASTRUCTURE GROUP
+  </div>
+
+  <h2>
+    BUILT AS A <span>NETWORK.</span>
+  </h2>
+
+  <p>
+    TMIGrid is the development environment for
+    twelve interconnected Operating Domains.
+    Six establish foundational infrastructure.
+    Six coordinate the O.A.S.I.S. ecosystem.
+
+    People participate. Infrastructure connects.
+    Authorized operations can be automated.
+  </p>
+
+  <div class="closing-mark">
+    12 OP DOMs · ONE INTEGRATED INFRASTRUCTURE
+  </div>
+
+</section>
+
+
+<footer>
+
+  <strong style="color:#b8cce0;">TMIGRID</strong>
+  <br>
+
+  TAYLOR MADE INFRASTRUCTURE GROUP
+  <br>
+
+  INDIVIDUAL INFRASTRUCTURE · DIGITAL INFRASTRUCTURE ·
+  DOMAIN INTELLIGENCE · NETWORK ECOSYSTEM
+
+  <br><br>
+
+  © 2026 TMIGrid. All rights reserved.
+
+  <br>
+
+  IIP · GI · SWII · LINKTREE · STRIPE · DOT.BAND · O.A.S.I.S.
+
+  <br><br>
+
+  This website describes a proposed infrastructure architecture.
+  OP DOM labels are internal classifications, not government
+  certifications or endorsements by third-party service providers.
+</footer>
+
+
+<!-- =================================
+     INTERACTIVE DOMAIN WINDOW
+================================== -->
+
+<dialog id="domainDialog">
+
+  <div class="dialog-inner">
+
+    <button
+      class="dialog-close"
+      id="closeDialog"
+      aria-label="Close domain details">
+      ×
+    </button>
+
+    <div class="dialog-number" id="dialogNumber"></div>
+
+    <h2 id="dialogName"></h2>
+
+    <h3 id="dialogSubtitle"></h3>
+
+    <p id="dialogDescription"></p>
+
+    <div class="dialog-status" id="dialogStatus"></div>
+
+  </div>
+
+</dialog>
+
+
+<script>
+
+/* =====================================
+   OP DOM INTERACTION
+===================================== */
+
+const domainButtons =
+  document.querySelectorAll(".dom-window");
+
+const dialog =
+  document.getElementById("domainDialog");
+
+const closeDialog =
+  document.getElementById("closeDialog");
+
+const dialogNumber =
+  document.getElementById("dialogNumber");
+
+const dialogName =
+  document.getElementById("dialogName");
+
+const dialogSubtitle =
+  document.getElementById("dialogSubtitle");
+
+const dialogDescription =
+  document.getElementById("dialogDescription");
+
+const dialogStatus =
+  document.getElementById("dialogStatus");
+
+
+domainButtons.forEach((button) => {
+
+  button.addEventListener("click", () => {
+
+    const id = button.dataset.id;
+    const name = button.dataset.name;
+    const subtitle = button.dataset.subtitle;
+    const description = button.dataset.description;
+    const status = button.dataset.status;
+
+    dialogNumber.textContent = "OP DOM " + id;
+
+    dialogName.textContent = name;
+
+    dialogSubtitle.textContent = subtitle;
+
+    dialogDescription.textContent = description;
+
+    dialogStatus.textContent = status;
+
+    if (!dialog.open) {
+      dialog.showModal();
+    }
+
+  });
+
+});
+
+
+closeDialog.addEventListener("click", () => {
+  dialog.close();
+});
+
+
+dialog.addEventListener("click", (event) => {
+
+  if (event.target === dialog) {
+    dialog.close();
+  }
+
+});
+
+
+/* =====================================
+   CURRENT YEAR
+===================================== */
+
+const footerYear = document.querySelector("footer");
+
+footerYear.innerHTML = footerYear.innerHTML.replace(
+  "© 2026",
+  "© " + new Date().getFullYear()
+);
+
+
+/* =====================================
+   OPTIONAL ACCESSIBILITY SUPPORT
+===================================== */
+
+document.addEventListener("keydown", (event) => {
+
+  if (event.key === "Escape" && dialog.open) {
+    dialog.close();
+  }
+
+});
+
+</script>
+
+</div>
+
+</body>
+</html>
